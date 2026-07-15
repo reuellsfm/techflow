@@ -1,4 +1,4 @@
-# 📋 TaskFlow — Sistema de Gerenciamento Ágil de Tarefas
+# TaskFlow — Sistema de Gerenciamento Ágil de Tarefas
 
 Sistema web de gerenciamento de tarefas baseado em metodologias ágeis, desenvolvido para a **TechFlow Solutions** como solução para uma startup de logística que precisa acompanhar seu fluxo de trabalho em tempo real.
 
@@ -6,7 +6,7 @@ Sistema web de gerenciamento de tarefas baseado em metodologias ágeis, desenvol
 
 ---
 
-## 🎯 Objetivo do Projeto
+## Objetivo do Projeto
 
 Desenvolver um sistema que permita:
 
@@ -17,7 +17,7 @@ Desenvolver um sistema que permita:
 
 ---
 
-## 📦 Escopo Inicial
+## Escopo Inicial
 
 O sistema contempla um **CRUD completo de tarefas** integrado a um quadro Kanban com três colunas (**A Fazer**, **Em Progresso**, **Concluído**), oferecendo:
 
@@ -28,7 +28,7 @@ O sistema contempla um **CRUD completo de tarefas** integrado a um quadro Kanban
 
 ---
 
-## 🔄 Metodologia Ágil Adotada
+## Metodologia Ágil Adotada
 
 Este projeto utiliza a metodologia **Kanban**, complementada por práticas do **Scrum**:
 
@@ -44,7 +44,7 @@ A escolha do Kanban se justifica pela natureza do projeto: fluxo contínuo de ta
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Python 3.12** — linguagem principal
 - **Flask 3.0** — framework web (interface + API REST)
@@ -55,7 +55,7 @@ A escolha do Kanban se justifica pela natureza do projeto: fluxo contínuo de ta
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 techflow/
@@ -81,7 +81,7 @@ techflow/
 
 ---
 
-## 🚀 Como Executar o Sistema
+## Como Executar o Sistema
 
 ### Pré-requisitos
 - Python 3.10 ou superior
@@ -105,7 +105,7 @@ Acesse **http://localhost:5000** no navegador para ver o quadro Kanban.
 
 ---
 
-## 🧪 Como Executar os Testes
+## Como Executar os Testes
 
 ```bash
 # Roda todos os testes automatizados
@@ -119,7 +119,7 @@ Os testes cobrem todas as operações CRUD, o fluxo Kanban, as validações e a 
 
 ---
 
-## ⚙️ Integração Contínua (CI/CD)
+## Integração Contínua (CI/CD)
 
 O projeto usa **GitHub Actions** para rodar automaticamente os testes a cada `push` ou `pull request`. O pipeline (`.github/workflows/ci.yml`):
 
@@ -132,14 +132,14 @@ Isso garante que nenhum código quebrado seja integrado à branch principal — 
 
 ---
 
-## 🔄 Gestão de Mudanças — Alteração de Escopo
+## Gestão de Mudanças — Alteração de Escopo
 
 Durante o desenvolvimento, foi simulada uma **mudança de escopo** solicitada pelo cliente, conforme acontece em projetos ágeis reais.
 
-### 📌 Mudança solicitada
+### Mudança solicitada
 > *"Além de gerenciar as tarefas, precisamos visualizar rapidamente quantas tarefas estão em cada etapa, para monitorar o desempenho da equipe."*
 
-### ✅ Como foi gerenciada
+### Como foi gerenciada
 
 1. **Novo card no Kanban:** foi criado o card *"Implementar painel de métricas"* na coluna "A Fazer".
 2. **Implementação:** adicionado o método `count_by_status()` no `TaskManager` e o endpoint `/api/stats`, além do painel visual de contadores na interface.
@@ -150,13 +150,13 @@ Essa mudança demonstra a **adaptabilidade** que as metodologias ágeis proporci
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Reuell Serafim de Lima Queiroz**
 Disciplina: Engenharia de Software · 2026
 
 ---
 
-## 📄 Licença
+## Licença
 
 Projeto acadêmico distribuído sob a licença MIT.
