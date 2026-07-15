@@ -95,3 +95,16 @@ def test_api_stats(client):
     assert "A Fazer" in data
     assert "Em Progresso" in data
     assert "Concluído" in data
+
+
+def test_api_atualizar_tarefa(client):
+    criar = client.post("/api/tasks", json={"title": "Original"})
+    task_id = criar.get_json()["id"]
+    resp = client.put(f"/api/tasks/{task_id}", json={"title": "Editada"})
+    assert resp.status_code == 200
+    assert resp.get_json()["title"] == "Editada"
+
+
+def test_api_atualizar_tarefa_inexistente(client):
+    resp = client.put("/api/tasks/9999", json={"title": "X"})
+    assert resp.status_code == 404

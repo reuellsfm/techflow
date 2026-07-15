@@ -59,6 +59,21 @@ def create_app() -> Flask:
         manager.delete_task(task_id)
         return redirect(url_for("index"))
 
+    @app.route("/edit/<int:task_id>", methods=["POST"])
+    def edit(task_id: int):
+        """Edita uma tarefa a partir do formulário web."""
+        title = request.form.get("title", "").strip()
+        description = request.form.get("description", "").strip()
+        priority_str = request.form.get("priority")
+        priority = _parse_priority(priority_str) if priority_str else None
+        manager.update_task(
+            task_id,
+            title=title if title else None,
+            description=description if description else None,
+            priority=priority,
+        )
+        return redirect(url_for("index"))
+
     # ---------------- API REST (JSON) ----------------
     @app.route("/api/tasks", methods=["GET"])
     def api_list():
@@ -90,6 +105,21 @@ def create_app() -> Flask:
         if manager.delete_task(task_id):
             return jsonify({"message": "Tarefa removida."}), 200
         return jsonify({"error": "Tarefa não encontrada."}), 404
+
+    @app.route("/api/tasks/<int:task_id>", methods=["PUT"])
+    def api_update(task_id: int):
+        """Atualiza uma tarefa via API REST."""
+        data = request.get_json(silent=True) or {}
+        priority = _parse_priority(data["priority"]) if data.get("priority") else None
+        task = manager.update_task(
+            task_id,
+            title=data.get("title"),
+            description=data.get("description"),
+            priority=priority,
+        )
+        if task is None:
+            return jsonify({"error": "Tarefa não encontrada."}), 404
+        return jsonify(task.to_dict())
 
     @app.route("/api/stats", methods=["GET"])
     def api_stats():
