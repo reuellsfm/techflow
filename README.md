@@ -152,7 +152,7 @@ Essa mudança demonstra a **adaptabilidade** que as metodologias ágeis proporci
 
 ## Autor
 
-**Reuell Serafim de Lima Queiroz**
+**Reuel L.**
 Disciplina: Engenharia de Software · 2026
 
 ---
